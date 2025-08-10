@@ -17,7 +17,7 @@ class ReviewController extends Controller
         ], $request->validated());
 
         // Dispatch new job
-        dispatch( new SendNewReviewMailJob($review))->onQueue('mails');  
+        dispatch(new SendNewReviewMailJob($review))->onQueue('mails');
 
         return redirect()->back()->with('success', 'Review added successfully!');
     }
