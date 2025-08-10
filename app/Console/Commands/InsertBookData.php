@@ -98,7 +98,7 @@ class InsertBookData extends Command
             foreach ($authors as $author) {
                 $author = Author::firstOrCreate([
                     'email' => $author['email']
-                ],['name' => $author['name']]);
+                ], ['name' => $author['name']]);
                 $book->authors()->sync($author->id);
             }
         }
